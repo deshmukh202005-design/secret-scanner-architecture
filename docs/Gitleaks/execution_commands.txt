@@ -1,0 +1,16 @@
+# Navigate to tools folder (optional)
+cd "D:\Users\dsakshi\OneDrive - BMC Software, Inc\Desktop\repo\tools\gitleaks_8.30.0_windows_x64"
+
+# Run Gitleaks on test repo and output JSON to outputs folder
+.\gitleaks.exe detect `
+  --source="D:\Users\dsakshi\OneDrive - BMC Software, Inc\Desktop\repo\repos\REPO_NAME" `
+  --report-format json `
+  --report-path "D:\Users\dsakshi\OneDrive - BMC Software, Inc\Desktop\repo\outputs\gitleaks_reports\REPO-NAME.json"
+
+#Optional: Measure Execution Time
+Measure-Command {
+    .\gitleaks.exe detect `
+        --source="D:\Users\dsakshi\OneDrive - BMC Software, Inc\Desktop\repo\repos\test-secrets" `
+        --report-format json `
+        --report-path "D:\Users\dsakshi\OneDrive - BMC Software, Inc\Desktop\repo\outputs\gitleaks_reports\test-secrets_gitleaks.json"
+}
